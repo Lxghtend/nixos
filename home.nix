@@ -1,4 +1,5 @@
-{ config, pkgs, clip-organizer-pkg, clip-organizer-niri-pkg, niri-scratchpad-pkg, waybar-mic-monitor-pkg, replay-notify-pkg, tsugi-pkg, ... }: {
+
+{ config, pkgs, pkgs-unstable, clip-organizer-pkg, clip-organizer-niri-pkg, niri-scratchpad-pkg, waybar-mic-monitor-pkg, replay-notify-pkg, tsugi-pkg, ... }: {
   home.username = "ethan";
   home.homeDirectory = "/home/ethan";
   home.stateVersion = "26.05";
@@ -80,7 +81,7 @@
     tigervnc
     # Apps
     discord
-    vesktop
+    pkgs-unstable.vesktop
     xournalpp
     zed-editor
     obs-studio
