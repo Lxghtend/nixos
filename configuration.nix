@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./modules/security/eac
    ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
