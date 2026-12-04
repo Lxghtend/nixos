@@ -14,6 +14,9 @@
       dark = "sudo ddcutil setvcp 10 10 --display 2";
       windows = "nix-shell -p efibootmgr --run 'sudo efibootmgr --bootnext 0000 && sudo reboot'";
       nerdfetch = "/etc/nixos/modules/nerdfetch";
+      fortnite = "sudo bootctl set-oneshot fortnite.conf &&
+nix shell nixpkgs#efibootmgr -c sudo efibootmgr --bootnext 0007
+";
     };
     bashrcExtra = ''
       /etc/nixos/modules/nerdfetch
