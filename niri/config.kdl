@@ -87,7 +87,7 @@ spawn-at-startup "sh" "-c" "pactl set-sink-mute @DEFAULT_SINK@ 0"
 spawn-at-startup "easyeffects" "--service-mode"
 spawn-at-startup "clip-organizer-niri"
 spawn-at-startup "/etc/nixos/scripts/clip.sh"
-spawn-at-startup "sh" "-c" "sleep 10 && replay-notify"
+//spawn-at-startup "sh" "-c" "sleep 10 && replay-notify"
 
 layout {
     gaps 10
@@ -187,7 +187,7 @@ layer-rule {
 binds {
     Mod+Q { spawn "kitty"; }
     Mod+W { close-window; }
-    Mod+E { spawn "dolphin"; }
+    Mod+E { spawn "luciole"; }
     Mod+B { spawn "firefox"; }
     Mod+D { spawn "discord"; }
     Mod+V { toggle-window-floating; }
@@ -198,7 +198,7 @@ binds {
     Mod+P { spawn "bitwarden"; }
     Mod+F { fullscreen-window; }
 
-    Mod+Shift+F { maximize-column; } 
+    Mod+Shift+F { maximize-column; }
 
     Mod+Left  { focus-column-left; }
     Mod+Right { focus-column-right; }
@@ -264,11 +264,11 @@ binds {
     Mod+Shift+R { spawn "obs-cmd" "replay" "save"; }
 
     Mod+M { quit; }
-   
+
     Mod+Shift+B { spawn "pkill" "-SIGUSR1" "waybar"; }
 
     Mod+Shift+P { spawn "tsugi" "pick"; }
-    
+
     // No scratchpad system in niri (pypr) — these are stubbed out.
     // Mod+Space { spawn "pypr" "toggle" "term"; }
     // Mod+G     { spawn "pypr" "toggle" "music"; }
@@ -289,5 +289,3 @@ binds {
     // Mod+drag-to-move and Mod+right-drag-to-resize are niri defaults;
     // no explicit mouse:272/273 binds needed.
 }
-
-

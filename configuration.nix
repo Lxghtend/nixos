@@ -84,7 +84,7 @@
   services.blueman.enable = true;
   services.mullvad-vpn = {
     enable = true;
-    package = pkgs.mullvad-vpn;
+    gui.enable = true;
   };
 
   users.users.ethan = {
@@ -106,7 +106,6 @@
     bibata-cursors
     bluez
     blueman
-    mullvad-vpn
   ]; 
   system.stateVersion = "26.05";
 }

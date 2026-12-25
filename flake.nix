@@ -1,10 +1,10 @@
 
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     minesddm = {
@@ -15,10 +15,11 @@
     clip-organizer.url = "github:Lxghtend/clip-organizer/golang-hyprland";
     clip-organizer-niri.url = "github:Lxghtend/clip-organizer/golang-niri";
     kopuz.url = "github:Kopuz-org/kopuz/";
-    niri-scratchpad.url = "github:gvolpe/niri-scratchpad";
+    # niri-scratchpad.url = "github:gvolpe/niri-scratchpad";
     waybar-mic-monitor.url = "github:Lxghtend/waybar-mic-monitor";
     replay-notify.url = "github:Lxghtend/replay-notify";
     tsugi.url = "github:Lxghtend/tsugi";
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs = {
@@ -30,17 +31,18 @@
     clip-organizer,
     clip-organizer-niri,
     kopuz,
-    niri-scratchpad,
+    # niri-scratchpad,
     waybar-mic-monitor,
     replay-notify,
     tsugi,
+    luciole,
     ...
   }:
   let
     system = "x86_64-linux";
     clip-organizer-pkg = clip-organizer.packages.${system}.default;
     clip-organizer-niri-pkg = clip-organizer-niri.packages.${system}.default;
-    niri-scratchpad-pkg = niri-scratchpad.packages.${system}.default;
+    # niri-scratchpad-pkg = niri-scratchpad.packages.${system}.default;
     waybar-mic-monitor-pkg = waybar-mic-monitor.packages.${system}.default;
     replay-notify-pkg = replay-notify.packages.${system}.default;
     tsugi-pkg = tsugi.packages.${system}.default;
@@ -59,7 +61,7 @@
             inherit
               clip-organizer-pkg
               clip-organizer-niri-pkg
-              niri-scratchpad-pkg
+              # niri-scratchpad-pkg
               waybar-mic-monitor-pkg
               replay-notify-pkg
               tsugi-pkg;
@@ -77,7 +79,7 @@
             substituters        = [ "https://kopuz.cachix.org" ];
             trusted-public-keys = [ "kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw=" ];
           };
-          environment.systemPackages = [ kopuz.packages.${system}.default ];
+          environment.systemPackages = [ kopuz.packages.${system}.default luciole.packages.${system}.default ];
         }
       ];
     };

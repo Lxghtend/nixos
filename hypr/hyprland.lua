@@ -1,6 +1,6 @@
 local browser = "firefox"
 local discord = "discord"
-local fileManager = "dolphin"
+local fileManager = "luciole"
 local mainMod = "SUPER"
 local menu = "wofi -n"
 local terminal = "kitty"

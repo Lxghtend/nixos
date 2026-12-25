@@ -1,5 +1,5 @@
 
-{ config, pkgs, pkgs-unstable, clip-organizer-pkg, clip-organizer-niri-pkg, niri-scratchpad-pkg, waybar-mic-monitor-pkg, replay-notify-pkg, tsugi-pkg, ... }: {
+{ config, pkgs, pkgs-unstable, clip-organizer-pkg, clip-organizer-niri-pkg, /* niri-scratchpad-pkg, */  waybar-mic-monitor-pkg, replay-notify-pkg, tsugi-pkg, ... }: {
   home.username = "ethan";
   home.homeDirectory = "/home/ethan";
   home.stateVersion = "26.05";
@@ -12,6 +12,7 @@
     ./modules/git.nix
     ./modules/nvim
     ./modules/fuzzel.nix
+    ./modules/services.nix
   ];
 
   xdg.configFile = {
@@ -60,14 +61,14 @@
     waybar
     swaynotificationcenter
     libnotify
-    kdePackages.dolphin
+    #kdePackages.dolphin
     awww
     fuzzel
     tsugi-pkg
     # Misc
     clip-organizer-pkg
     clip-organizer-niri-pkg
-    niri-scratchpad-pkg
+    #niri-scratchpad-pkg
     waybar-mic-monitor-pkg
     replay-notify-pkg
     playerctl
