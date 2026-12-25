@@ -68,8 +68,15 @@
 
 /* ── Floating Notification Entrance Animation Trigger ─────────────────────── */
 /* Applies the fadeIn animation to notifications that pop up outside the control center */
-.floating-notifications .notification{
+.floating-notifications {
+    margin-left: 5px;
+    margin-bottom: 8px;
+}
+
+.floating-notifications .notification {
     animation: fadeIn .5s ease-in-out;
+    max-width: 350px;
+    max-height: 180px;
 }
 
 /* ── Notification Inner Widget Border Radius ──────────────────────────────── */
@@ -94,7 +101,7 @@
 /* Adds top padding to notification content in both floating and control center views */
 .floating-notifications.background .notification-background .notification .notification-content,
 .control-center .notification-background .notification .notification-content {
-    padding-top: 0.818rem;
+    padding-top: 0;
     padding-right: unset;
     margin-right: unset;
 }
@@ -105,7 +112,7 @@
 .control-center .notification-row .notification-background .notification.normal .notification-content label,
 .floating-notifications.background .notification-background .notification.low .notification-content label,
 .floating-notifications.background .notification-background .notification.normal .notification-content label {
-    padding-top:10px;
+    padding-top:2px;
     padding-left:10px;
     padding-right:10px;
 }
