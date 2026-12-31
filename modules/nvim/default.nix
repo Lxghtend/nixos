@@ -24,7 +24,7 @@
         config = ''
           vim.api.nvim_create_autocmd('FileType', {
             callback = function()
-              vim.treesitter.start()
+              pcall(vim.treesitter.start)
             end,
           })
         '';

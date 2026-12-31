@@ -11,15 +11,30 @@
       url = "github:Davi-S/sddm-theme-minesddm/development";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-    clip-organizer.url = "github:Lxghtend/clip-organizer/golang-hyprland";
-    clip-organizer-niri.url = "github:Lxghtend/clip-organizer/golang-niri";
+    clip-organizer = {
+      url = "github:Lxghtend/clip-organizer/golang-hyprland";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    clip-organizer-niri = {
+      url = "github:Lxghtend/clip-organizer/golang-niri";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     kopuz.url = "github:Kopuz-org/kopuz/";
     # niri-scratchpad.url = "github:gvolpe/niri-scratchpad";
-    waybar-mic-monitor.url = "github:Lxghtend/waybar-mic-monitor";
-    replay-notify.url = "github:Lxghtend/replay-notify";
-    tsugi.url = "github:Lxghtend/tsugi";
+    waybar-mic-monitor = {
+      url = "github:Lxghtend/waybar-mic-monitor";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    replay-notify = {
+      url = "github:Lxghtend/replay-notify";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    tsugi = {
+      url = "github:Lxghtend/tsugi";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     luciole.url = "github:noctalia-dev/luciole";
+    nib.url = "github:manic-systems/nib";
   };
 
   outputs = {
@@ -27,7 +42,6 @@
     nixpkgs-unstable,
     home-manager,
     minesddm,
-    millennium,
     clip-organizer,
     clip-organizer-niri,
     kopuz,
@@ -36,6 +50,7 @@
     replay-notify,
     tsugi,
     luciole,
+    nib,
     ...
   }:
   let
@@ -73,13 +88,11 @@
             home.stateVersion = "26.05";
           };
 
-          nixpkgs.overlays = [ millennium.overlays.default ];
-
           nix.settings = {
             substituters        = [ "https://kopuz.cachix.org" ];
             trusted-public-keys = [ "kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw=" ];
           };
-          environment.systemPackages = [ kopuz.packages.${system}.default luciole.packages.${system}.default ];
+          environment.systemPackages = [ kopuz.packages.${system}.default luciole.packages.${system}.default nib.packages.${system}.default ];
         }
       ];
     };

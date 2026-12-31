@@ -23,3 +23,11 @@ vim.cmd("colorscheme habamax")
 
 -- Clear search highlight
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+
+-- Nix language server and linter
+vim.lsp.config('nib', {
+  cmd = { 'nib', 'lsp' },
+  filetypes = { 'nix' },
+  root_markers = { '.nib.toml', '.nib', 'flake.nix', '.git' },
+})
+vim.lsp.enable('nib')

@@ -98,8 +98,6 @@
     nerd-fonts.hurmit
     nerd-fonts.code-new-roman
     # Gaming
-    #steam
-    millennium-steam
     r2modman
     prismlauncher
     ryubing

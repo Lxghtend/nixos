@@ -56,5 +56,5 @@ width = 1900
 
 [[workspaces.columns.windows]]
 app_id = "kopuz"
-command = ["/nix/store/kcifnih3bfzrk2s2s7f584amlcl5s6mf-kopuz-0.68.0/bin/kopuz"]
+command = ["kopuz"]
 cwd = "/home/ethan"

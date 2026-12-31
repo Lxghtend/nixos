@@ -101,7 +101,8 @@
 /* Adds top padding to notification content in both floating and control center views */
 .floating-notifications.background .notification-background .notification .notification-content,
 .control-center .notification-background .notification .notification-content {
-    padding-top: 0;
+    padding-top: 4px;
+    padding-bottom: 2px;
     padding-right: unset;
     margin-right: unset;
 }
@@ -317,10 +318,10 @@
     background: @bg-hover;
     text-shadow: none;
     border-radius: 15px;
-    border: none; 
-    padding: 5px; 
+    border: none;
+    padding: 5px;
     margin: 5px;
-    transition: all 0.5s ease; 
+    transition: all 0.5s ease;
 }
 
 /* ── MPRIS Media Control Buttons (Default) ────────────────────────────────── */
